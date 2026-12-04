@@ -1,3 +1,4 @@
 __pycache__/
 business/
 .claude/
+.DS_Store

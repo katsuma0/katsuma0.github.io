@@ -32,28 +32,28 @@
         && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     var GROUPS = [
-        { v: "manufacturer", label: "brand", row: "brand" },
-        { v: "type", label: "body type", row: "body type",
+        { v: "manufacturer", label: "Brand", row: "Brand" },
+        { v: "type", label: "Body type", row: "Body type",
           order: ["sedan", "SUV", "hatchback", "coupe", "wagon", "convertible",
                   "mini-van", "van", "pickup", "truck", "offroad"],
-          text: { "SUV": "suv", "mini-van": "minivan", "offroad": "off-roader" } },
-        { v: "fuel", label: "fuel", row: "fuel",
+          text: { "SUV": "SUV", "mini-van": "Minivan", "offroad": "Off-roader" } },
+        { v: "fuel", label: "Fuel", row: "Fuel",
           order: ["gas", "hybrid", "electric", "diesel"] },
-        { v: "transmission", label: "transmission", row: "transmission",
+        { v: "transmission", label: "Transmission", row: "Transmission",
           order: ["automatic", "manual"] },
-        { v: "drive", label: "drive wheels", row: "drive",
+        { v: "drive", label: "Drive wheels", row: "Drive",
           order: ["fwd", "rwd", "4wd", "not stated"],
-          text: { "fwd": "front", "rwd": "rear", "4wd": "4x4 / awd",
-                  "not stated": "not sure" } },
-        { v: "cylinders_cat", label: "cylinders", row: "cylinders",
+          text: { "fwd": "Front", "rwd": "Rear", "4wd": "4x4 / AWD",
+                  "not stated": "Not sure" } },
+        { v: "cylinders_cat", label: "Cylinders", row: "Cylinders",
           order: ["3", "4", "5", "6", "8", "10 or more", "not stated"],
-          text: { "10 or more": "10+", "not stated": "not sure" },
-          hint: "electric car? pick “not sure”." },
-        { v: "condition", label: "condition", row: "condition",
+          text: { "10 or more": "10+", "not stated": "Not sure" },
+          hint: "Electric car? Pick “Not sure”." },
+        { v: "condition", label: "Condition", row: "Condition",
           order: ["new", "like new", "excellent", "good", "fair", "salvage",
                   "not stated"],
-          text: { "not stated": "not sure" } },
-        { v: "title_status", label: "title history", row: "title",
+          text: { "not stated": "Not sure" } },
+        { v: "title_status", label: "Title history", row: "Title",
           order: ["clean", "rebuilt", "salvage"] },
     ];
     var CAT_VARS = GROUPS.map(function (g) { return g.v; });
@@ -70,6 +70,14 @@
     };
 
     // ------------------------------------------------------------ helpers
+    // brand names as they are written; any other level gets a capital first letter
+    var BRAND_NAMES = { "bmw": "BMW", "gmc": "GMC", "mercedes-benz": "Mercedes-Benz",
+                        "mini": "MINI", "rover": "Land Rover" };
+    function display(group, lv) {
+        if (group === "manufacturer" && BRAND_NAMES[lv]) return BRAND_NAMES[lv];
+        return lv.charAt(0).toUpperCase() + lv.slice(1);
+    }
+
     function el(tag, attrs, parent) {
         var e = document.createElement(tag);
         for (var k in attrs) {
@@ -135,7 +143,7 @@
                                       value: lv }, row);
             if (lv === state[g.v]) input.checked = true;
             var lab = el("label", { "for": id,
-                                    text: (g.text && g.text[lv]) || lv }, row);
+                                    text: (g.text && g.text[lv]) || display(g.v, lv) }, row);
             if (g.v === "manufacturer" && i >= BRANDS_SHOWN) {
                 input.classList.add("p-extra");
                 lab.classList.add("p-extra");
@@ -148,7 +156,7 @@
             more.addEventListener("click", function () {
                 var open = fs.classList.toggle("p-open");
                 more.setAttribute("aria-expanded", String(open));
-                more.textContent = open ? "fewer brands"
+                more.textContent = open ? "Fewer brands"
                     : "+ " + (levels.length - BRANDS_SHOWN) + " more brands";
             });
         }
@@ -299,7 +307,7 @@
         // everything stacks and the price pins to the top.
         var side = el("div", { "class": "p-side" }, root);
         var result = el("div", { "class": "p-result" }, side);
-        el("div", { "class": "p-result-label", text: "estimated asking price" }, result);
+        el("div", { "class": "p-result-label", text: "Estimated asking price" }, result);
         var hero = el("div", { "class": "p-price", "aria-live": "polite" }, result);
         var range = el("div", { "class": "p-range" }, result);
 
@@ -307,33 +315,33 @@
         form.addEventListener("submit", function (e) { e.preventDefault(); });
         var sliderBox = el("div", { "class": "p-sliders" }, form);
         var chartBox = el("section", { "class": "p-chartbox",
-                                       "aria-label": "the regression line" }, form);
+                                       "aria-label": "The regression line" }, form);
         var chipBox = el("div", { "class": "p-chipbox" }, form);
 
-        var viz = el("section", { "class": "p-viz", "aria-label": "how the model priced this car" }, side);
-        el("h3", { "class": "v-title", text: "how the model got there" }, viz);
-        el("p", { "class": "v-lede", text: "linear regression in one line: start "
-            + "from a baseline car, then add a weight for every attribute. the "
+        var viz = el("section", { "class": "p-viz", "aria-label": "How the model priced this car" }, side);
+        el("h3", { "class": "v-title", text: "How the model got there" }, viz);
+        el("p", { "class": "v-lede", text: "Linear regression in one line: start "
+            + "from a baseline car, then add a weight for every attribute. The "
             + "weights add up in log space, so each one multiplies the price "
             + "by a fixed percentage." }, viz);
 
         var baseRow = el("div", { "class": "v-base" }, viz);
-        el("span", { "class": "v-name", text: "start: brand-new ford sedan, 0 km" }, baseRow);
+        el("span", { "class": "v-name", text: "Start: brand-new Ford sedan, 0 km" }, baseRow);
         var baseVal = el("span", { "class": "v-base-val" }, baseRow);
 
         var rows = buildBars(viz, {
-            year: "model year \u00b7 w " + signed(num.age, 3) + "/yr + age\u00b2",
-            km: "kilometres \u00b7 w " + signed(num.odo10k / KM_PER_MILE, 4) + "/10k",
+            year: "Model year \u00b7 w " + signed(num.age, 3) + "/yr + age\u00b2",
+            km: "Kilometres \u00b7 w " + signed(num.odo10k / KM_PER_MILE, 4) + "/10k",
         });
 
         var sumRow = el("div", { "class": "v-sum" }, viz);
-        el("span", { "class": "v-name", text: "= your car" }, sumRow);
+        el("span", { "class": "v-name", text: "= Your car" }, sumRow);
         var sumVal = el("span", { "class": "v-sum-val" }, sumRow);
 
         var eq = el("p", { "class": "v-eq" }, viz);
 
         // the regression chart, two views
-        el("h3", { "class": "v-title", text: "the regression line" }, chartBox);
+        el("h3", { "class": "v-title", text: "The regression line" }, chartBox);
         var tabs = el("div", { "class": "v-tabs", role: "tablist" }, chartBox);
         var chartWrap = el("div", { "class": "v-charts" }, chartBox);
         var legend = el("p", { "class": "v-legend" }, chartBox);
@@ -358,9 +366,9 @@
 
         var b0 = bundle.intercept + bundle.avg_state_adjustment;
         var specs = [
-            { key: "km", tab: "price vs kilometres",
-              aria: "chart of asking price against kilometres: the model's line through real listings, with your car marked",
-              xLabel: "odometer (km)", xMin: 0, xMax: 640000,
+            { key: "km", tab: "Price vs kilometres",
+              aria: "Chart of asking price against kilometres: the model's line through real listings, with your car marked",
+              xLabel: "Odometer (km)", xMin: 0, xMax: 640000,
               xTicks: [0, 100000, 200000, 300000, 400000, 500000, 600000],
               xFmt: function (t) { return t === 0 ? "0" : (t / 1000) + "k"; },
               xPix: function (t) { return ML + t / 640000 * (W - ML - MR); },
@@ -373,13 +381,13 @@
               line: function (km) { return b0 + odoTerm(km / KM_PER_MILE / 10000); },
               offset: function (st) { return ageTerm(st.age) + catSum(st.sel); },
               x: function (st) { return st.km; },
-              legend: "each dot is a real listing, adjusted to match your car on "
-                  + "everything except kilometres. the line is the model; "
+              legend: "Each dot is a real listing, adjusted to match your car on "
+                  + "everything except kilometres. The line is the model; "
                   + "on this log scale it's perfectly straight: every 10,000 km "
                   + "takes the same share off the price." },
-            { key: "year", tab: "price vs model year",
-              aria: "chart of asking price against model year: the model's curve through real listings, with your car marked",
-              xLabel: "model year", xMin: 1996, xMax: 2021,
+            { key: "year", tab: "Price vs model year",
+              aria: "Chart of asking price against model year: the model's curve through real listings, with your car marked",
+              xLabel: "Model year", xMin: 1996, xMax: 2021,
               xTicks: [1996, 2000, 2005, 2010, 2015, 2020],
               xFmt: String,
               xPix: function (t) { return ML + (t - 1996) / (2021 - 1996) * (W - ML - MR); },
@@ -395,8 +403,8 @@
               line: function (yr) { return b0 + ageTerm(bundle.meta.posting_year - yr); },
               offset: function (st) { return odoTerm(st.odo10k) + catSum(st.sel); },
               x: function (st) { return bundle.meta.posting_year - st.age; },
-              legend: "each dot is a real listing, adjusted to match your car on "
-                  + "everything except its age. the curve is the model: cars "
+              legend: "Each dot is a real listing, adjusted to match your car on "
+                  + "everything except its age. The curve is the model: cars "
                   + "lose value fast when new, then the drop flattens (the "
                   + "age² term)." },
         ];
@@ -427,14 +435,14 @@
         selectTab(0);
 
         var note = el("p", { "class": "p-note" }, root);
-        note.textContent = "prices in canadian dollars. the model learned from "
-            + bundle.meta.trained_on + ", so this is what a us seller asked "
-            + "in 2021, converted at that spring's exchange rate (1 usd = "
-            + USD_TO_CAD + " cad). canadian dealers usually ask more.";
+        note.textContent = "Prices in Canadian dollars. The model learned from "
+            + bundle.meta.trained_on + ", so this is what a US seller asked "
+            + "in 2021, converted at that spring's exchange rate (1 USD = "
+            + USD_TO_CAD + " CAD). Canadian dealers usually ask more.";
 
         // ---- controls
-        var year = slider(sliderBox, "p-year", "model year", 1996, 2022, 1, 2015, String);
-        var km = slider(sliderBox, "p-km", "odometer", 0, KM_MAX, 5000, 145000, kmText);
+        var year = slider(sliderBox, "p-year", "Model year", 1996, 2022, 1, 2015, String);
+        var km = slider(sliderBox, "p-km", "Odometer", 0, KM_MAX, 5000, 145000, kmText);
         var sel = {};
         GROUPS.forEach(function (g) {
             var available = bundle.level_order[g.v];
@@ -446,7 +454,7 @@
         });
         var labelOf = {};
         GROUPS.forEach(function (g) {
-            labelOf[g.v] = function (lv) { return (g.text && g.text[lv]) || lv; };
+            labelOf[g.v] = function (lv) { return (g.text && g.text[lv]) || display(g.v, lv); };
         });
 
         function update(changedKey) {
@@ -473,7 +481,7 @@
 
             // headline
             tweenNumber(hero, usdToCad(out.price), money, 450);
-            range.textContent = "likely between " + money(usdToCad(out.lo))
+            range.textContent = "Likely between " + money(usdToCad(out.lo))
                 + " and " + money(usdToCad(out.hi));
 
             // contribution bars
@@ -505,7 +513,7 @@
                 + signed(catTotal, 2) + " (everything else) = "
                 + out.logMean.toFixed(2) + "   →   e^" + out.logMean.toFixed(2)
                 + " × " + bundle.smear.toFixed(3) + " × " + USD_TO_CAD
-                + " = " + money(usdToCad(out.price)) + " cad";
+                + " = " + money(usdToCad(out.price)) + " CAD";
 
             // the regression charts
             charts.forEach(function (c) {
@@ -531,7 +539,7 @@
             })
             .then(function (bundle) { build(root, bundle); })
             .catch(function (err) {
-                root.textContent = "the price calculator could not load ("
+                root.textContent = "The price calculator could not load ("
                     + err.message + ").";
             });
     }

@@ -45,8 +45,6 @@ body {
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   padding: 28px 22px 40px;
-  /* the whole site displays lowercase, the owner's quirk. do not "fix". */
-  text-transform: lowercase;
 }
 .page { max-width: 46rem; width: 100%; margin: 0 auto; }
 
@@ -63,6 +61,10 @@ body {
 .top nav { display: flex; flex-wrap: wrap; gap: 14px; }
 .top nav a { color: var(--ink-2); text-decoration: none; }
 .top nav a:hover, .top nav a:focus-visible { color: var(--ink); text-decoration: underline; }
+.top nav a[aria-current="page"] { color: var(--ink); }
+/* as on the rest of katsuma.ca: on a phone the name takes its own line */
+@media (max-width: 559px) { .top .name { flex-basis: 100%; } }
+.backlink { display: inline-block; margin-bottom: 1rem; color: var(--ink-2); }
 
 /* -------------------------------------------------------------- type */
 h1 { font-size: 1.7rem; line-height: 1.25; font-weight: 700; margin: 0 0 0.7rem; letter-spacing: -0.01em; }
@@ -202,7 +204,6 @@ pre {
   color: var(--link);
   font: inherit;
   font-size: 0.85rem;
-  text-transform: lowercase;
   cursor: pointer;
 }
 .p-more:hover { text-decoration: underline; }
@@ -313,7 +314,6 @@ pre {
 .v-tab {
   font: inherit;
   font-size: 0.82rem;
-  text-transform: lowercase;
   padding: 5px 11px;
   border: 1px solid var(--rule);
   border-radius: 999px;

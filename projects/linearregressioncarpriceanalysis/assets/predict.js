@@ -18,28 +18,28 @@
     var BRANDS_SHOWN = 12;
 
     var GROUPS = [
-        { v: "manufacturer", label: "brand" },
-        { v: "type", label: "body type",
+        { v: "manufacturer", label: "Brand" },
+        { v: "type", label: "Body type",
           order: ["sedan", "SUV", "hatchback", "coupe", "wagon", "convertible",
                   "mini-van", "van", "pickup", "truck", "offroad"],
-          text: { "SUV": "suv", "mini-van": "minivan", "offroad": "off-roader" } },
-        { v: "fuel", label: "fuel",
+          text: { "SUV": "SUV", "mini-van": "Minivan", "offroad": "Off-roader" } },
+        { v: "fuel", label: "Fuel",
           order: ["gas", "hybrid", "electric", "diesel"] },
-        { v: "transmission", label: "transmission",
+        { v: "transmission", label: "Transmission",
           order: ["automatic", "manual"] },
-        { v: "drive", label: "drive wheels",
+        { v: "drive", label: "Drive wheels",
           order: ["fwd", "rwd", "4wd", "not stated"],
-          text: { "fwd": "front", "rwd": "rear", "4wd": "4x4 / awd",
-                  "not stated": "not sure" } },
-        { v: "cylinders_cat", label: "cylinders",
+          text: { "fwd": "Front", "rwd": "Rear", "4wd": "4x4 / AWD",
+                  "not stated": "Not sure" } },
+        { v: "cylinders_cat", label: "Cylinders",
           order: ["3", "4", "5", "6", "8", "10 or more", "not stated"],
-          text: { "10 or more": "10+", "not stated": "not sure" },
-          hint: "electric car? pick “not sure”." },
-        { v: "condition", label: "condition",
+          text: { "10 or more": "10+", "not stated": "Not sure" },
+          hint: "Electric car? Pick “Not sure”." },
+        { v: "condition", label: "Condition",
           order: ["new", "like new", "excellent", "good", "fair", "salvage",
                   "not stated"],
-          text: { "not stated": "not sure" } },
-        { v: "title_status", label: "title history",
+          text: { "not stated": "Not sure" } },
+        { v: "title_status", label: "Title history",
           order: ["clean", "rebuilt", "salvage"] },
     ];
     var DEFAULTS = {
@@ -53,6 +53,14 @@
         return "$" + (Math.round(v * USD_TO_CAD / 50) * 50).toLocaleString("en-CA");
     }
     function kmText(n) { return n.toLocaleString("en-CA") + " km"; }
+
+    // brand names as they are written; any other level gets a capital first letter
+    var BRAND_NAMES = { "bmw": "BMW", "gmc": "GMC", "mercedes-benz": "Mercedes-Benz",
+                        "mini": "MINI", "rover": "Land Rover" };
+    function display(group, lv) {
+        if (group === "manufacturer" && BRAND_NAMES[lv]) return BRAND_NAMES[lv];
+        return lv.charAt(0).toUpperCase() + lv.slice(1);
+    }
 
     function el(tag, attrs, parent) {
         var e = document.createElement(tag);
@@ -76,7 +84,7 @@
                                       value: lv }, row);
             if (lv === state[g.v]) input.checked = true;
             var lab = el("label", { "for": id,
-                                    text: (g.text && g.text[lv]) || lv }, row);
+                                    text: (g.text && g.text[lv]) || display(g.v, lv) }, row);
             if (g.v === "manufacturer" && i >= BRANDS_SHOWN) {
                 input.classList.add("p-extra");
                 lab.classList.add("p-extra");
@@ -89,7 +97,7 @@
             more.addEventListener("click", function () {
                 var open = fs.classList.toggle("p-open");
                 more.setAttribute("aria-expanded", String(open));
-                more.textContent = open ? "fewer brands"
+                more.textContent = open ? "Fewer brands"
                     : "+ " + (levels.length - BRANDS_SHOWN) + " more brands";
             });
         }
@@ -115,16 +123,16 @@
 
         // the answer sits on top and stays in view while choosing
         var result = el("div", { "class": "p-result", "aria-live": "polite" }, root);
-        el("div", { "class": "p-result-label", text: "estimated asking price" }, result);
+        el("div", { "class": "p-result-label", text: "Estimated asking price" }, result);
         var hero = el("div", { "class": "p-price" }, result);
         var range = el("div", { "class": "p-range" }, result);
 
         var form = el("form", { "class": "p-form" }, root);
         form.addEventListener("submit", function (e) { e.preventDefault(); });
 
-        var year = slider(form, "p-year", "model year", 1996, 2022, 1, 2015,
+        var year = slider(form, "p-year", "Model year", 1996, 2022, 1, 2015,
                           String);
-        var km = slider(form, "p-km", "odometer", KM_MIN, KM_MAX, 5000, 145000,
+        var km = slider(form, "p-km", "Odometer", KM_MIN, KM_MAX, 5000, 145000,
                         kmText);
 
         var state = {};
@@ -138,10 +146,10 @@
         });
 
         var note = el("p", { "class": "p-note" }, root);
-        note.textContent = "prices in canadian dollars. the model learned from "
-            + bundle.meta.trained_on + ", so this is what a us seller asked "
-            + "in 2021, converted at that spring's exchange rate (1 usd = "
-            + USD_TO_CAD + " cad). canadian dealers usually ask more.";
+        note.textContent = "Prices in Canadian dollars. The model learned from "
+            + bundle.meta.trained_on + ", so this is what a US seller asked "
+            + "in 2021, converted at that spring's exchange rate (1 USD = "
+            + USD_TO_CAD + " CAD). Canadian dealers usually ask more.";
 
         function update() {
             GROUPS.forEach(function (g) {
@@ -165,7 +173,7 @@
             for (var k in state) inputs[k] = state[k];
             var out = window.CarPricer.price(bundle, inputs);
             hero.textContent = cad(out.price);
-            range.textContent = "likely between " + cad(out.lo) + " and "
+            range.textContent = "Likely between " + cad(out.lo) + " and "
                 + cad(out.hi);
         }
 
@@ -184,7 +192,7 @@
             })
             .then(function (bundle) { build(root, bundle); })
             .catch(function (err) {
-                root.textContent = "the price calculator could not load ("
+                root.textContent = "The price calculator could not load ("
                     + err.message + ").";
             });
     }

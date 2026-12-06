@@ -114,8 +114,8 @@ li { margin-bottom: 0.35rem; }
 img { max-width: 100%; }
 
 /* ------------------------------------------------------- linked rows */
-/* a list of things: the link carries the name, the note follows in
-   grey on the same breath. */
+/* a list of things: div.row holds the name as a.row-t, the only
+   clickable part, and the note follows in grey on the same breath. */
 .rows { margin: 0 0 1rem; }
 .row {
   display: block;

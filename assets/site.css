@@ -142,10 +142,8 @@ img { max-width: 100%; }
 .item-note { color: var(--ink-2); font-size: 0.875rem; margin: 0.2rem 0 0; }
 
 /* the open-the-app door on a project page */
-/* only as wide as its text, even inside the flex column of .page */
 .btn-open {
   display: inline-block;
-  align-self: flex-start;
   border: 1px solid var(--link);
   border-radius: 8px;
   padding: 7px 14px;

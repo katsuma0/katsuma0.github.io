@@ -64,14 +64,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
+  gap: 6px 14px;
 }
+/* "Home" sits on the left like the other nav links; the homepage's h1 carries the name */
 .top .name {
-  font-weight: 700;
-  color: var(--ink);
+  color: var(--ink-2);
   text-decoration: none;
   margin-right: auto;
 }
+.top .name:hover, .top .name:focus-visible { color: var(--ink); text-decoration: underline; }
+.top .name[aria-current="page"] { color: var(--ink); }
 .top nav { display: flex; flex-wrap: wrap; gap: 14px; }
 .top nav a {
   color: var(--ink-2);
@@ -79,8 +81,6 @@ body {
 }
 .top nav a:hover, .top nav a:focus-visible { color: var(--ink); text-decoration: underline; }
 .top nav a[aria-current="page"] { color: var(--ink); }
-/* on a phone the name takes its own line and the links sit under it */
-@media (max-width: 559px) { .top .name { flex-basis: 100%; } }
 
 /* -------------------------------------------------------------- type */
 h1 {
@@ -142,8 +142,10 @@ img { max-width: 100%; }
 .item-note { color: var(--ink-2); font-size: 0.875rem; margin: 0.2rem 0 0; }
 
 /* the open-the-app door on a project page */
+/* only as wide as its text, even inside the flex column of .page */
 .btn-open {
   display: inline-block;
+  align-self: flex-start;
   border: 1px solid var(--link);
   border-radius: 8px;
   padding: 7px 14px;

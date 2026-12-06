@@ -36,6 +36,7 @@ contact/index.html            contact
 privacy.html, support.html, terms.html   app policy pages, unlinked, fixed URLs
 *.html (other)                redirect stubs for old addresses
 CNAME
+favicon.ico, favicon-32.png, apple-touch-icon.png   the site icon (white KO on ink), linked from every page
 assets/site.css           the only stylesheet: tokens at the top, the document components below
 styleguide.html           the design contract page for the resume look, both colour schemes
 images/sewing/<slug>/1.jpeg, 2.jpeg, ...        originals, shown by the lightbox

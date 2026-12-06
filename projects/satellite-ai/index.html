@@ -37,7 +37,36 @@
 <p>That trip was also the first time I used Apple's Messages via satellite. With a clear view of the sky, it worked far better than I expected, and it became my main way of keeping friends and family updated on where I was.</p>
 <p>That gave me the idea for this project. If an iPhone can send and receive texts over satellite, then those texts can be answered by an AI. With a relay set up at home, you can ask an AI questions even when you're completely off-grid.</p>
 
-<h2>How it works</h2>
+<h2>What it does</h2>
+<p>You text a question from wherever you are, and an AI texts you back. A second iPhone at home does the work in the middle.</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 400" role="img" aria-label="Diagram: the field phone sends a question by satellite to the relay phone at home, the shortcut passes it to an AI model, and the answer comes back the same way.">
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+    </defs>
+    <rect class="d-box" x="30" y="10" width="300" height="60" rx="8"/>
+    <text class="d-t" x="180" y="36">Field phone</text>
+    <text class="d-s" x="180" y="56">Off-grid, no cell service</text>
+
+    <line class="d-line" x1="60" y1="74" x2="60" y2="166" marker-end="url(#arrow)"/>
+    <line class="d-line" x1="300" y1="166" x2="300" y2="74" marker-end="url(#arrow)"/>
+    <text class="d-l" x="74" y="108">1. Question, by satellite</text>
+    <text class="d-l d-end" x="286" y="140">4. Answer, by satellite</text>
+
+    <rect class="d-box" x="30" y="170" width="300" height="60" rx="8"/>
+    <text class="d-t" x="180" y="196">Relay phone</text>
+    <text class="d-s" x="180" y="216">At home, on Wi-Fi, running the shortcut</text>
+
+    <line class="d-line" x1="60" y1="234" x2="60" y2="326" marker-end="url(#arrow)"/>
+    <line class="d-line" x1="300" y1="326" x2="300" y2="234" marker-end="url(#arrow)"/>
+    <text class="d-l" x="74" y="268">2. Shortcut asks the AI</text>
+    <text class="d-l d-end" x="286" y="300">3. AI replies</text>
+
+    <rect class="d-box" x="30" y="330" width="300" height="60" rx="8"/>
+    <text class="d-t" x="180" y="356">AI model</text>
+    <text class="d-s" x="180" y="376">Claude, ChatGPT or Apple Intelligence</text>
+</svg>
+</figure>
 <p>The setup uses two iPhones:</p>
 <ul>
     <li><strong>Field phone:</strong> the iPhone you bring with you off-grid. It sends questions over satellite.</li>
@@ -66,7 +95,7 @@
     <li>Its own Apple Account (free), so the two phones can text each other</li>
     <li>Left at home, plugged in and connected to Wi-Fi</li>
 </ul>
-<p>The relay phone does not need to be awake. The automation runs in the background when a message arrives.</p>
+<p>The relay phone doesn't need to be awake. The automation runs in the background when a message arrives.</p>
 
 <h2>Setup</h2>
 <ol>

@@ -185,7 +185,6 @@ img { max-width: 100%; }
 .diagram .d-t, .diagram .d-s { text-anchor: middle; }
 .diagram .d-t { font-size: 15px; font-weight: 600; fill: var(--ink); }
 .diagram .d-l { fill: var(--ink); }
-.diagram .d-end { text-anchor: end; }
 
 /* ------------------------------------------------------ life entries */
 .entries { margin-top: 0.4rem; }

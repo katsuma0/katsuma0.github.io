@@ -40,31 +40,39 @@
 <h2>What it does</h2>
 <p>You text a question from wherever you are, and an AI texts you back. A second iPhone at home does the work in the middle.</p>
 <figure class="diagram">
-<svg viewBox="0 0 360 400" role="img" aria-label="Diagram: the field phone sends a question by satellite to the relay phone at home, the shortcut passes it to an AI model, and the answer comes back the same way.">
+<svg viewBox="0 0 360 444" role="img" aria-label="Diagram, top to bottom: the field phone sends a question by satellite to the relay phone at home, the shortcut asks an AI model, the AI replies to the relay phone, and the answer goes back to the field phone by satellite.">
     <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
     </defs>
-    <rect class="d-box" x="30" y="10" width="300" height="60" rx="8"/>
-    <text class="d-t" x="180" y="36">Field phone</text>
-    <text class="d-s" x="180" y="56">Off-grid, no cell service</text>
+    <rect class="d-box" x="30" y="10" width="300" height="56" rx="8"/>
+    <text class="d-t" x="180" y="34">Field phone</text>
+    <text class="d-s" x="180" y="54">Off-grid, no cell service</text>
 
-    <line class="d-line" x1="60" y1="74" x2="60" y2="166" marker-end="url(#arrow)"/>
-    <line class="d-line" x1="300" y1="166" x2="300" y2="74" marker-end="url(#arrow)"/>
-    <text class="d-l" x="74" y="108">1. Question, by satellite</text>
-    <text class="d-l d-end" x="286" y="140">4. Answer, by satellite</text>
+    <line class="d-line" x1="60" y1="70" x2="60" y2="106" marker-end="url(#arrow)"/>
+    <text class="d-l" x="76" y="93">1. Question, by satellite</text>
 
-    <rect class="d-box" x="30" y="170" width="300" height="60" rx="8"/>
-    <text class="d-t" x="180" y="196">Relay phone</text>
-    <text class="d-s" x="180" y="216">At home, on Wi-Fi, running the shortcut</text>
+    <rect class="d-box" x="30" y="110" width="300" height="56" rx="8"/>
+    <text class="d-t" x="180" y="134">Relay phone</text>
+    <text class="d-s" x="180" y="154">At home, on Wi-Fi, running the shortcut</text>
 
-    <line class="d-line" x1="60" y1="234" x2="60" y2="326" marker-end="url(#arrow)"/>
-    <line class="d-line" x1="300" y1="326" x2="300" y2="234" marker-end="url(#arrow)"/>
-    <text class="d-l" x="74" y="268">2. Shortcut asks the AI</text>
-    <text class="d-l d-end" x="286" y="300">3. AI replies</text>
+    <line class="d-line" x1="60" y1="170" x2="60" y2="206" marker-end="url(#arrow)"/>
+    <text class="d-l" x="76" y="193">2. Shortcut asks the AI</text>
 
-    <rect class="d-box" x="30" y="330" width="300" height="60" rx="8"/>
-    <text class="d-t" x="180" y="356">AI model</text>
-    <text class="d-s" x="180" y="376">Claude, ChatGPT or Apple Intelligence</text>
+    <rect class="d-box" x="30" y="210" width="300" height="56" rx="8"/>
+    <text class="d-t" x="180" y="234">AI model</text>
+    <text class="d-s" x="180" y="254">Claude, ChatGPT or Apple Intelligence</text>
+
+    <line class="d-line" x1="60" y1="270" x2="60" y2="306" marker-end="url(#arrow)"/>
+    <text class="d-l" x="76" y="293">3. AI replies</text>
+
+    <rect class="d-box" x="30" y="310" width="300" height="40" rx="8"/>
+    <text class="d-t" x="180" y="335">Relay phone</text>
+
+    <line class="d-line" x1="60" y1="354" x2="60" y2="390" marker-end="url(#arrow)"/>
+    <text class="d-l" x="76" y="377">4. Answer, by satellite</text>
+
+    <rect class="d-box" x="30" y="394" width="300" height="40" rx="8"/>
+    <text class="d-t" x="180" y="419">Field phone</text>
 </svg>
 </figure>
 <p>The setup uses two iPhones:</p>
